@@ -1,46 +1,497 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="An interactive simulation of free-electron optical phase sensing and metrology.">
-<title>Free Electron Phase Sensor | Quantum Metrology</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive simulation of single-qubit Ramsey and two-qubit entangled quantum phase sensing.">
+<title>Quantum Phase Sensor | Single &amp; Two-Qubit Interferometry</title>
 <style>
-:root{--ink:#172b46;--muted:#607188;--blue:#2456a6;--cyan:#24a9b3;--orange:#f09443;--paper:#f3f6fb;--line:#dbe3ee;--white:#fff;--green:#16806b}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 82% 0%,#e6effa 0,transparent 35%),var(--paper);color:var(--ink);font:15px/1.52 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.wrap{max-width:1200px;margin:auto;padding:28px 22px 50px}.hero{position:relative;overflow:hidden;padding:34px 36px;border-radius:24px;background:linear-gradient(120deg,#10243c,#1b4576 68%,#216b7b);color:#fff;box-shadow:0 16px 42px #193a5a24}.hero:after{content:"";position:absolute;width:340px;height:340px;border:1px solid #ffffff20;border-radius:50%;right:-110px;top:-190px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff06}.hero-row{display:flex;justify-content:space-between;gap:24px;align-items:center}.hero-copy{position:relative;z-index:1}.hero-art{width:min(34%,310px);min-width:210px;position:relative;z-index:1}.eyebrow{text-transform:uppercase;letter-spacing:.15em;font-size:11px;font-weight:800;color:#b5d6ef}.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:12px 0}.hero p{color:#d9e8f5;max-width:760px;margin:0}.tag{display:inline-block;border:1px solid #91bbd9;border-radius:99px;padding:4px 11px;margin-top:18px;font-size:12px}.grid{display:grid;grid-template-columns:330px 1fr;gap:18px;margin-top:18px;align-items:start}.card{background:var(--white);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 5px 18px #193a5a0b}.card h2{margin:0 0 14px;font-size:18px}.control{margin:17px 0}.labelrow{display:flex;justify-content:space-between;gap:12px;font-weight:650}.value{color:var(--blue);font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--blue);margin:10px 0 2px;cursor:pointer}.hint{font-size:12px;color:var(--muted)}select{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}button{border:0;background:linear-gradient(110deg,#2456a6,#267d9b);color:#fff;font-weight:750;padding:13px 16px;border-radius:11px;cursor:pointer;width:100%;margin-top:8px;box-shadow:0 6px 14px #2456a633;transition:transform .15s,box-shadow .15s}button:hover{transform:translateY(-1px);box-shadow:0 9px 18px #2456a640}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #24a9b377;outline-offset:2px}.results{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.metric{background:linear-gradient(145deg,#f8fafd,#f1f6fb);border:1px solid var(--line);border-radius:13px;padding:13px}.metric small{display:block;color:var(--muted);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}.metric strong{display:block;font-size:22px;margin-top:3px;font-variant-numeric:tabular-nums}.metric em{font-style:normal;color:var(--muted);font-size:11px}.chartbox{margin-top:16px;border:1px solid var(--line);border-radius:13px;padding:8px;background:#fff}.chart-title{font-size:13px;font-weight:750;padding:4px 8px 0}canvas{width:100%;height:310px;display:block}.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted);padding:6px 8px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.explain{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.equation{font:600 19px/1.8 Georgia,serif;background:#f5f8fc;padding:10px 14px;border-radius:10px;text-align:center}.note{border-left:3px solid var(--orange);padding:10px 13px;background:#fff9f2;border-radius:0 9px 9px 0;color:#59452f;font-size:13px}.section-intro{margin:20px 2px 8px;color:var(--muted);font-size:13px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.step{padding:15px;border:1px solid var(--line);border-radius:13px;background:#fff;box-shadow:0 4px 14px #193a5a08}.step b{display:block;color:var(--blue);margin-bottom:3px}.footer{color:var(--muted);font-size:12px;margin:22px 4px}.hidden{display:none}@media(max-width:850px){.grid{grid-template-columns:1fr}.results{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.wrap{padding:14px}.hero{padding:24px 20px}.hero-art{display:none}.explain{grid-template-columns:1fr}.results{gap:7px}.metric{padding:10px}.metric strong{font-size:19px}canvas{height:260px}}
+:root{
+  --ink:#172b46;
+  --muted:#607188;
+  --blue:#2456a6;
+  --cyan:#24a9b3;
+  --orange:#f09443;
+  --paper:#f3f6fb;
+  --line:#dbe3ee;
+  --white:#fff;
+  --green:#16806b;
+  --rust:#a85629;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(ellipse at 82% 0%,#e6effa 0,transparent 35%),var(--paper);
+  color:var(--ink);
+  font:15px/1.52 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+.wrap{max-width:1200px;margin:auto;padding:28px 22px 50px}
+.hero{
+  position:relative;overflow:hidden;padding:34px 36px;border-radius:24px;
+  background:linear-gradient(120deg,#10243c,#1b4576 68%,#216b7b);
+  color:#fff;box-shadow:0 16px 42px #193a5a24;
+}
+.hero:after{
+  content:"";position:absolute;width:340px;height:340px;border:1px solid #ffffff20;
+  border-radius:50%;right:-110px;top:-190px;
+  box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff06;
+}
+.hero-row{display:flex;justify-content:space-between;gap:24px;align-items:center}
+.hero-copy{position:relative;z-index:1}
+.hero-art{width:min(36%,330px);min-width:220px;position:relative;z-index:1}
+.eyebrow{text-transform:uppercase;letter-spacing:.15em;font-size:11px;font-weight:800;color:#b5d6ef}
+.hero h1{font-size:clamp(30px,4.6vw,48px);line-height:1.06;margin:12px 0}
+.hero p{color:#d9e8f5;max-width:740px;margin:0}
+.tag{display:inline-block;border:1px solid #91bbd9;border-radius:99px;padding:4px 12px;margin-top:16px;font-size:12px}
+.grid{display:grid;grid-template-columns:340px 1fr;gap:18px;margin-top:18px;align-items:start}
+.card{background:var(--white);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 5px 18px #193a5a0b}
+.card h2{margin:0 0 14px;font-size:18px}
+.control{margin:15px 0}
+.labelrow{display:flex;justify-content:space-between;gap:12px;font-weight:650}
+.value{color:var(--blue);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--blue);margin:9px 0 2px;cursor:pointer}
+.hint{font-size:12px;color:var(--muted)}
+select{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font-size:14px}
+button{
+  border:0;background:linear-gradient(110deg,#2456a6,#267d9b);color:#fff;
+  font-weight:750;padding:12px 15px;border-radius:11px;cursor:pointer;width:100%;
+  margin-top:8px;box-shadow:0 6px 14px #2456a633;transition:transform .15s,box-shadow .15s;
+}
+button:hover{transform:translateY(-1px);box-shadow:0 9px 18px #2456a640}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.btn-sec{
+  background:#f1f6fb;color:var(--ink);border:1px solid var(--line);
+  box-shadow:none;font-weight:650;font-size:12.5px;padding:9px 10px;margin-top:0;
+}
+.btn-sec:hover{background:#e6effa;box-shadow:none}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #24a9b377;outline-offset:2px}
+.results{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.metric{background:linear-gradient(145deg,#f8fafd,#f1f6fb);border:1px solid var(--line);border-radius:13px;padding:13px}
+.metric small{display:block;color:var(--muted);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.metric strong{display:block;font-size:21px;margin-top:3px;font-variant-numeric:tabular-nums}
+.metric em{font-style:normal;color:var(--muted);font-size:11px}
+.counts-strip{
+  margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;
+  padding:10px 12px;border-radius:11px;background:#f8fafd;border:1px solid var(--line);
+  font-size:12.5px;align-items:center;
+}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;
+  background:#fff;border:1px solid var(--line);font-variant-numeric:tabular-nums;
+}
+.pill b{color:var(--blue)}
+.pill.err b{color:var(--rust)}
+.chartbox{margin-top:14px;border:1px solid var(--line);border-radius:13px;padding:8px;background:#fff}
+.chart-title{font-size:13px;font-weight:750;padding:4px 8px 0}
+canvas{width:100%;height:300px;display:block}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);padding:6px 8px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.dash{display:inline-block;width:14px;height:0;border-top:2px dashed #94a3b8;vertical-align:middle;margin-right:5px}
+.explain{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.equation{font:600 18px/1.7 Georgia,serif;background:#f5f8fc;padding:10px 14px;border-radius:10px;text-align:center}
+.note{border-left:3px solid var(--orange);padding:10px 13px;background:#fff9f2;border-radius:0 9px 9px 0;color:#59452f;font-size:13px}
+.section-intro{margin:20px 2px 8px;color:var(--muted);font-size:13px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.step{padding:15px;border:1px solid var(--line);border-radius:13px;background:#fff;box-shadow:0 4px 14px #193a5a08}
+.step b{display:block;color:var(--blue);margin-bottom:3px}
+.footer{color:var(--muted);font-size:12px;margin:22px 4px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.results{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.wrap{padding:14px}.hero{padding:24px 20px}.hero-art{display:none}.explain{grid-template-columns:1fr}.results{gap:7px}.metric{padding:10px}.metric strong{font-size:18px}canvas{height:250px}}
 </style>
-</head><body><main class="wrap">
-<header class="hero"><div class="hero-row"><div class="hero-copy"><div class="eyebrow">Quantum sensing and metrology · interactive project</div><h1>Free Electron Phase Sensor</h1><p>Can an electron reveal a tiny optical phase shift? Explore the paper’s core idea: light changes the phase between two electron paths, and their interference turns that phase into measurable current.</p><span class="tag">Inspired by Velasco & García de Abajo · Nature Communications (2026)</span></div><svg class="hero-art" viewBox="0 0 300 150" role="img" aria-label="Electron paths around an optical waveguide"><defs><linearGradient id="beam" x1="0" x2="1"><stop stop-color="#75e1e5"/><stop offset="1" stop-color="#f5b46b"/></linearGradient></defs><path d="M12 72H72C105 72 112 30 150 30S190 72 218 72H288" fill="none" stroke="url(#beam)" stroke-width="3"/><path d="M72 72C110 72 112 116 150 116S190 72 218 72" fill="none" stroke="#91b8e9" stroke-width="2" stroke-dasharray="5 5"/><rect x="115" y="62" width="70" height="20" rx="6" fill="#d6eff5"/><path d="M124 72h52" stroke="#2f8191" stroke-width="3"/><circle cx="12" cy="72" r="6" fill="#fff"/><circle cx="288" cy="72" r="7" fill="#f4aa58"/><text x="124" y="53" fill="#d9e8f5" font-size="10">waveguide</text><text x="4" y="98" fill="#d9e8f5" font-size="10">electron in</text><text x="246" y="98" fill="#d9e8f5" font-size="10">current</text></svg></div></header>
-<section class="grid"><aside class="card"><h2>Set up the sensor</h2>
-<div class="control"><div class="labelrow"><label for="mode">Photon model</label></div><select id="mode"><option value="fixed">Fixed photon number</option><option value="poisson">Poisson photon-number spread</option></select></div>
-<div class="control" id="nControl"><div class="labelrow"><label for="n">Photon number N</label><span class="value" id="nVal"></span></div><input id="n" type="range" min="1" max="20" step="1" value="5"><div class="hint">The optical phase accumulates N times in this ideal model.</div></div>
-<div class="control hidden" id="muControl"><div class="labelrow"><label for="mu">Mean photon number μ</label><span class="value" id="muVal"></span></div><input id="mu" type="range" min="0.5" max="15" step="0.5" value="5"><div class="hint">Photon number is sampled from a Poisson distribution.</div></div>
-<div class="control"><div class="labelrow"><label for="visibility">Fringe visibility V</label><span class="value" id="vVal"></span></div><input id="visibility" type="range" min="0.1" max="1" step="0.01" value="0.9"><div class="hint">V = 1 is ideal contrast; smaller V represents combined imperfections.</div></div>
-<div class="control"><div class="labelrow"><label for="phase">Optical phase φ</label><span class="value" id="phaseVal"></span></div><input id="phase" type="range" min="-0.4" max="0.4" step="0.005" value="0.08"></div>
-<div class="control"><div class="labelrow"><label for="shots">Detected electrons M</label><span class="value" id="shotsVal"></span></div><input id="shots" type="range" min="100" max="50000" step="100" value="10000"></div>
-<div class="control"><div class="labelrow"><label for="reference">Electron reference phase φₑ</label><span class="value" id="refVal"></span></div><input id="reference" type="range" min="0" max="6.283" step="0.01" value="1.5708"><div class="hint">Near quadrature, small phase changes produce the clearest count change.</div></div>
-<button id="run" type="button">Run another count sample</button><p class="hint">Move a control to update the prediction and draw a fresh count sample.</p></aside>
-<div><section class="card"><h2>Electron-current readout</h2><div class="results"><div class="metric"><small>Predicted output p₀</small><strong id="pIdeal">—</strong><em>model probability</em></div><div class="metric"><small>Sampled output 0</small><strong id="pSample">—</strong><em id="count">—</em></div><div class="metric"><small>Local phase uncertainty</small><strong id="precision">—</strong><em>shot-noise estimate</em></div><div class="metric"><small>Gain vs single photon</small><strong id="gain">—</strong><em>same visibility and M</em></div></div>
-<div class="chartbox"><div class="chart-title">Interference fringe · output probability vs optical phase</div><canvas id="plot" aria-label="Electron output probability versus optical phase"></canvas><div class="legend"><span><i class="dot" style="background:#2456a6"></i>Predicted fringe</span><span><i class="dot" style="background:#f09443"></i>Selected phase</span><span><i class="dot" style="background:#24a9b3"></i>Sampled frequency</span></div></div><p class="hint" id="chartNote"></p></section>
-<div class="explain"><section class="card"><h2>Model behind the simulation</h2><div class="equation">p₀(φ) = ½ [1 + V ⟨cos(φₑ + nφ)⟩]</div><p class="hint">For fixed N, the average is cos(φₑ + Nφ). For Poisson-distributed photon number n, the cosine is averaged over n. The electron count is sampled from a binomial distribution with M detections.</p></section><section class="card"><h2>Interpret the readout</h2><p id="interpretation">—</p><div class="note"><b>Project scope:</b> This simulation models the phase-to-current metrology layer. It does not simulate electron trajectories, waveguide modes, or device fabrication. The paper presents a theoretical proposal, not a completed laboratory sensor.</div></section></div></div></section>
-<p class="section-intro"><b>The sensing cycle</b> · The report connects each step to the free-electron proposal.</p><section class="steps"><div class="step"><b>1 · Prepare paths</b>Split an electron into two coherent paths.</div><div class="step"><b>2 · Encode phase</b>Coupling to guided light makes the relative path phase depend on the unknown optical phase.</div><div class="step"><b>3 · Recombine</b>Interference converts phase into output-port probability.</div><div class="step"><b>4 · Read current</b>Repeated electron counts reveal the fringe and local phase sensitivity.</div></section>
-<p class="footer">Based on C. I. Velasco and F. J. García de Abajo, “Quantum sensing and metrology with free electrons,” Nature Communications 17, 868 (2026), DOI: 10.1038/s41467-025-67585-9. Educational reduced model; predictions are not device measurements.</p>
-</main><script>
-(()=>{'use strict';
-const $=id=>document.getElementById(id), el={mode:$('mode'),n:$('n'),mu:$('mu'),vis:$('visibility'),phase:$('phase'),shots:$('shots'),ref:$('reference'),canvas:$('plot')}, state={sample:0};
-function params(){return {mode:el.mode.value,N:+el.n.value,mu:+el.mu.value,V:+el.vis.value,phi:+el.phase.value,M:+el.shots.value,ref:+el.ref.value}}
-function weights(mu){let w=[Math.exp(-mu)],p=w[0];for(let k=1;k<100;k++){p*=mu/k;w.push(p);if(k>mu+10&&p<1e-12)break}const z=w.reduce((a,b)=>a+b,0);return w.map(x=>x/z)}
-function prob(phi,q){if(q.mode==='fixed')return .5*(1+q.V*Math.cos(q.ref+q.N*phi));const w=weights(q.mu);let s=0;w.forEach((v,n)=>s+=v*Math.cos(q.ref+n*phi));return .5*(1+q.V*s)}
-function slope(phi,q){const d=1e-5;return (prob(phi+d,q)-prob(phi-d,q))/(2*d)}
-function localSigma(phi,q){const p=prob(phi,q),s=Math.abs(slope(phi,q));if(s<1e-8)return Infinity;return Math.sqrt(Math.max(0,p*(1-p)/q.M))/s}
-function draw(){const q=params(),p=Math.max(0,Math.min(1,prob(q.phi,q))),sigma=localSigma(q.phi,q),baseQ={...q,mode:'fixed',N:1},base=localSigma(q.phi,baseQ),gain=base/sigma,count=state.sample;
-$('pIdeal').textContent=(100*p).toFixed(2)+'%';$('pSample').textContent=(100*count/q.M).toFixed(2)+'%';$('count').textContent=`${count.toLocaleString()} of ${q.M.toLocaleString()} electrons at port 0`;$('precision').textContent=Number.isFinite(sigma)?(sigma<1?sigma.toFixed(4):sigma.toFixed(2))+' rad':'—';$('gain').textContent=Number.isFinite(gain)?gain.toFixed(2)+'×':'—';
-$('interpretation').textContent=`At φ = ${q.phi.toFixed(3)} rad, the model predicts ${(100*p).toFixed(1)}% of electrons at output 0. This count sample places ${count.toLocaleString()} of ${q.M.toLocaleString()} electrons there. The local shot-noise estimate is ${Number.isFinite(sigma)?sigma.toPrecision(3)+' rad':'undefined at this flat fringe point'}.`;
-$('chartNote').textContent=q.mode==='fixed'?`Fixed N = ${q.N}. The full graph shows the faster phase oscillation as N increases. Dashed marker: selected phase; teal marker: sampled frequency.`:`Poisson mean μ = ${q.mu.toFixed(1)}. Averaging different photon numbers changes fringe contrast and local slope.`;drawPlot(q,count/q.M)}
-function drawPlot(q,pObs){const c=el.canvas,r=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;c.width=Math.max(1,r.width*dpr);c.height=Math.max(1,r.height*dpr);const ctx=c.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);const W=r.width,H=r.height,L=48,R=14,T=16,B=34,pw=W-L-R,ph=H-T-B;ctx.clearRect(0,0,W,H);ctx.font='11px system-ui';ctx.strokeStyle='#e1e8f0';ctx.fillStyle='#65758b';ctx.lineWidth=1;
-for(let i=0;i<=4;i++){const y=T+ph*i/4;ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(W-R,y);ctx.stroke();ctx.fillText((1-i/4).toFixed(2),7,y+4)}
-const xmin=-Math.PI,xmax=Math.PI,ticks=[[-Math.PI,'−π'],[-Math.PI/2,'−π/2'],[0,'0'],[Math.PI/2,'π/2'],[Math.PI,'π']];for(const [v,label] of ticks){const x=L+(v-xmin)/(xmax-xmin)*pw;ctx.fillText(label,x-10,H-9)}
-const X=x=>L+(x-xmin)/(xmax-xmin)*pw,Y=y=>T+(1-y)*ph;ctx.strokeStyle='#2456a6';ctx.lineWidth=2.5;ctx.beginPath();for(let i=0;i<=700;i++){const x=xmin+(xmax-xmin)*i/700,y=prob(x,q);i?ctx.lineTo(X(x),Y(y)):ctx.moveTo(X(x),Y(y))}ctx.stroke();const px=X(q.phi);ctx.setLineDash([5,5]);ctx.strokeStyle='#f09443';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(px,T);ctx.lineTo(px,T+ph);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#f09443';ctx.beginPath();ctx.arc(px,Y(prob(q.phi,q)),5,0,2*Math.PI);ctx.fill();ctx.fillStyle='#24a9b3';ctx.beginPath();ctx.arc(px,Y(pObs),4,0,2*Math.PI);ctx.fill();ctx.fillStyle='#65758b';ctx.fillText('φ (rad)',W/2-15,H-3)}
-function sample(){const q=params(),p=Math.max(0,Math.min(1,prob(q.phi,q)));let n=0;for(let i=0;i<q.M;i++)if(Math.random()<p)n++;state.sample=n;draw()}
-function updateLabels(){const q=params();$('nVal').textContent=q.N;$('muVal').textContent=q.mu.toFixed(1);$('vVal').textContent=q.V.toFixed(2);$('phaseVal').textContent=q.phi.toFixed(3)+' rad';$('shotsVal').textContent=q.M.toLocaleString();$('refVal').textContent=(q.ref/Math.PI).toFixed(2)+'π';$('nControl').classList.toggle('hidden',q.mode!=='fixed');$('muControl').classList.toggle('hidden',q.mode!=='poisson')}
-['mode','n','mu','visibility','phase','shots','reference'].forEach(id=>$(id).addEventListener('input',()=>{updateLabels();sample()}));$('run').addEventListener('click',sample);window.addEventListener('resize',()=>draw());updateLabels();sample();
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div class="hero-row">
+      <div class="hero-copy">
+        <div class="eyebrow">Quantum sensing and metrology · interactive project</div>
+        <h1>Quantum Phase Sensor</h1>
+        <p>Compare a single-qubit Ramsey interferometer with a two-qubit entangled Bell/GHZ circuit. Explore how entangling two qubits doubles the accumulated phase, sharpens interference fringes, and beats the standard quantum limit.</p>
+        <span class="tag">Group No. 18 · BML Munjal University · Guided by Dr. Chhayabrita Maji</span>
+      </div>
+      <svg class="hero-art" viewBox="0 0 320 140" role="img" aria-label="Two-qubit entangled phase sensing circuit diagram">
+        <line x1="28" y1="44" x2="296" y2="44" stroke="#91bbd9" stroke-width="2"/>
+        <line x1="28" y1="96" x2="296" y2="96" stroke="#91bbd9" stroke-width="2"/>
+        <text x="6" y="48" fill="#d9e8f5" font-size="12" font-family="Georgia,serif">q₀</text>
+        <text x="6" y="100" fill="#d9e8f5" font-size="12" font-family="Georgia,serif">q₁</text>
+        <rect x="42" y="30" width="28" height="28" rx="6" fill="#24a9b3"/>
+        <text x="56" y="49" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">H</text>
+        <line x1="94" y1="44" x2="94" y2="96" stroke="#75e1e5" stroke-width="2"/>
+        <circle cx="94" cy="44" r="5" fill="#75e1e5"/>
+        <circle cx="94" cy="96" r="10" fill="none" stroke="#75e1e5" stroke-width="2"/>
+        <line x1="88" y1="96" x2="100" y2="96" stroke="#75e1e5" stroke-width="2"/>
+        <line x1="94" y1="90" x2="94" y2="102" stroke="#75e1e5" stroke-width="2"/>
+        <rect x="128" y="30" width="46" height="28" rx="6" fill="#f09443"/>
+        <text x="151" y="49" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">P(φ)</text>
+        <rect x="128" y="82" width="46" height="28" rx="6" fill="#f09443"/>
+        <text x="151" y="101" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">P(φ)</text>
+        <line x1="198" y1="44" x2="198" y2="96" stroke="#75e1e5" stroke-width="2"/>
+        <circle cx="198" cy="44" r="5" fill="#75e1e5"/>
+        <circle cx="198" cy="96" r="10" fill="none" stroke="#75e1e5" stroke-width="2"/>
+        <line x1="192" y1="96" x2="204" y2="96" stroke="#75e1e5" stroke-width="2"/>
+        <line x1="198" y1="90" x2="198" y2="102" stroke="#75e1e5" stroke-width="2"/>
+        <rect x="222" y="30" width="28" height="28" rx="6" fill="#24a9b3"/>
+        <text x="236" y="49" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">H</text>
+        <rect x="266" y="30" width="26" height="28" rx="5" fill="#10243c" stroke="#d9e8f5" stroke-width="1.5"/>
+        <text x="279" y="49" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">M</text>
+        <rect x="266" y="82" width="26" height="28" rx="5" fill="#10243c" stroke="#d9e8f5" stroke-width="1.5"/>
+        <text x="279" y="101" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">M</text>
+        <text x="151" y="130" text-anchor="middle" fill="#b5d6ef" font-size="10">Phase doubles to 2φ on |11⟩</text>
+      </svg>
+    </div>
+  </header>
+
+  <section class="grid">
+    <aside class="card">
+      <h2>Set up the circuit</h2>
+      <div class="control">
+        <div class="labelrow"><label for="circuit">Circuit architecture</label></div>
+        <select id="circuit">
+          <option value="2" selected>Two-qubit Entangled (N = 2)</option>
+          <option value="1">Single-qubit Ramsey (N = 1)</option>
+        </select>
+        <div class="hint">Entangling 2 qubits doubles the accumulated phase from φ to 2φ.</div>
+      </div>
+
+      <div class="control">
+        <div class="labelrow"><label for="phase">Target phase φ</label><span class="value" id="phaseVal"></span></div>
+        <input id="phase" type="range" min="0.05" max="1.52" step="0.0001" value="0.7854">
+        <div class="hint">Report test point is φ = π/4 (0.7854 rad, 45°).</div>
+      </div>
+
+      <div class="control">
+        <div class="labelrow"><label for="shots">Measurement shots S</label><span class="value" id="shotsVal"></span></div>
+        <input id="shots" type="range" min="128" max="8192" step="128" value="1024">
+        <div class="hint">Shot noise scales down as 1 / √S.</div>
+      </div>
+
+      <div class="control">
+        <div class="labelrow"><label for="dephase">Per-qubit dephasing p_phase</label><span class="value" id="dephaseVal"></span></div>
+        <input id="dephase" type="range" min="0" max="0.15" step="0.005" value="0">
+        <div class="hint">Reduces fringe visibility as V = (1 - p_phase)^N.</div>
+      </div>
+
+      <div class="control">
+        <div class="labelrow"><label for="readout">Per-qubit readout error p_ro</label><span class="value" id="readoutVal"></span></div>
+        <input id="readout" type="range" min="0" max="0.10" step="0.005" value="0">
+        <div class="hint">Flips measured bits and creates spurious 10 / 11 counts in 2Q.</div>
+      </div>
+
+      <button id="run" type="button">Run another shot sample</button>
+      <div class="btn-row">
+        <button id="presetIdeal" type="button" class="btn-sec">Report Ideal (π/4)</button>
+        <button id="presetNoisy" type="button" class="btn-sec">Report Noise (3% / 1.5%)</button>
+      </div>
+      <p class="hint">Move any slider to update the fringe curve and draw a fresh binomial/multinomial shot sample.</p>
+    </aside>
+
+    <div>
+      <section class="card">
+        <h2>Measurement readout &amp; phase estimation</h2>
+        <div class="results">
+          <div class="metric"><small>Predicted in-phase P₀</small><strong id="pIdeal">—</strong><em id="pIdealSub">ideal probability</em></div>
+          <div class="metric"><small>Sampled frequency f₀</small><strong id="pSample">—</strong><em id="count">—</em></div>
+          <div class="metric"><small>Estimated phase φ_est</small><strong id="phiEst">—</strong><em id="absErr">—</em></div>
+          <div class="metric"><small>Theoretical limit Δφ</small><strong id="precision">—</strong><em id="gain">—</em></div>
+        </div>
+
+        <div class="counts-strip" id="countsStrip"></div>
+
+        <div class="chartbox">
+          <div class="chart-title">Interference fringe · in-phase probability P₀(φ) vs phase φ</div>
+          <canvas id="plot" aria-label="In-phase measurement probability versus phase shift"></canvas>
+          <div class="legend">
+            <span><i class="dot" style="background:#2456a6"></i>Selected circuit fringe</span>
+            <span><i class="dash"></i>1-qubit Ramsey reference</span>
+            <span><i class="dot" style="background:#f09443"></i>Target phase φ</span>
+            <span><i class="dot" style="background:#24a9b3"></i>Sampled f₀</span>
+          </div>
+        </div>
+        <p class="hint" id="chartNote"></p>
+      </section>
+
+      <div class="explain">
+        <section class="card">
+          <h2>Model behind the simulation</h2>
+          <div class="equation">P₀(φ) = ½ [1 + V · cos(Nφ)]</div>
+          <p class="hint" style="margin-top:10px">
+            For ideal circuits (V = 1), P₀(φ) = cos²(Nφ / 2). Inverting the observed frequency f₀ = N₀ / S gives φ_est = (2 / N) · arccos(√f₀). The shot-noise uncertainty is Δφ_HL = 1 / (N√S), compared to the standard quantum limit Δφ_SQL = 1 / √(N · S).
+          </p>
+        </section>
+        <section class="card">
+          <h2>Interpret the readout</h2>
+          <p id="interpretation">—</p>
+          <div class="note">
+            <b>Project scope:</b> Mirrors the Qiskit <code>StatevectorSampler</code> simulation and noise model in Sections 6 and 7 of the Group 18 report. In the 2-qubit circuit, outcomes <code>10</code> and <code>11</code> have 0% ideal probability and appear only when readout error is active.
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <p class="section-intro"><b>The sensing cycle</b> · Each stage maps directly to the Qiskit gates in Section 6 of the report.</p>
+  <section class="steps">
+    <div class="step"><b>1 · Prepare state</b>Apply H on q₀ (1Q Ramsey) or H + CNOT to build the Bell state (|00⟩ + |11⟩)/√2 (2Q).</div>
+    <div class="step"><b>2 · Accumulate phase</b>Apply P(φ) to every qubit. The |11⟩ branch collects doubled phase 2φ.</div>
+    <div class="step"><b>3 · Disentangle &amp; interfere</b>Reverse CNOT and apply H on q₀ to turn relative phase into measurable amplitudes.</div>
+    <div class="step"><b>4 · Measure &amp; estimate</b>Count shots in the computational basis and invert f₀ to recover φ_est.</div>
+  </section>
+
+  <p class="footer">
+    Based on Group No. 18 Project Report: "Quantum Phase Sensing with Single and Two-Qubit Interferometry" (Shubham Bhardwaj, Arin Sharma, Om Sharma, Anshul Sharma, Aarav Chib), School of Engineering and Technology, BML Munjal University, Gurgaon (December 2026).
+  </p>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const el = {
+    circuit: $('circuit'),
+    phase: $('phase'),
+    shots: $('shots'),
+    dephase: $('dephase'),
+    readout: $('readout'),
+    canvas: $('plot')
+  };
+  let state = { counts: {} };
+
+  function params() {
+    return {
+      N: +el.circuit.value,
+      phi: +el.phase.value,
+      S: +el.shots.value,
+      pPhase: +el.dephase.value,
+      pRo: +el.readout.value
+    };
+  }
+
+  function outcomeProbs(phi, q) {
+    const vis = Math.pow(1 - q.pPhase, q.N);
+    const p0Raw = 0.5 * (1 + vis * Math.cos(q.N * phi));
+    const p0Ro = p0Raw * (1 - q.pRo) + (1 - p0Raw) * q.pRo;
+    const p1Ro = 1 - p0Ro;
+    if (q.N === 1) {
+      return { '0': p0Ro, '1': p1Ro };
+    }
+    return {
+      '00': p0Ro * (1 - q.pRo),
+      '01': p1Ro * (1 - q.pRo),
+      '10': p0Ro * q.pRo,
+      '11': p1Ro * q.pRo
+    };
+  }
+
+  function pZeroCurve(phi, q) {
+    const probs = outcomeProbs(phi, q);
+    return q.N === 1 ? probs['0'] : probs['00'];
+  }
+
+  function sampleMultinomial(probs, shots) {
+    const keys = Object.keys(probs);
+    const counts = {};
+    keys.forEach(k => counts[k] = 0);
+    const cdf = [];
+    let acc = 0;
+    for (const k of keys) { acc += probs[k]; cdf.push(acc); }
+    for (let i = 0; i < shots; i++) {
+      const r = Math.random();
+      for (let j = 0; j < keys.length; j++) {
+        if (r <= cdf[j] || j === keys.length - 1) {
+          counts[keys[j]]++;
+          break;
+        }
+      }
+    }
+    return counts;
+  }
+
+  function draw() {
+    const q = params();
+    const zeroKey = q.N === 1 ? '0' : '00';
+    const probs = outcomeProbs(q.phi, q);
+    const pModel = probs[zeroKey];
+    const n0 = state.counts[zeroKey] || 0;
+    const f0 = n0 / q.S;
+    const phiEst = (2 / q.N) * Math.acos(Math.sqrt(Math.max(0, Math.min(1, f0))));
+    const absErr = Math.abs(phiEst - q.phi);
+    const hl = 1 / (q.N * Math.sqrt(q.S));
+    const sql = 1 / Math.sqrt(q.N * q.S);
+    const vis = Math.pow(1 - q.pPhase, q.N);
+
+    $('pIdeal').textContent = (100 * pModel).toFixed(2) + '%';
+    $('pIdealSub').textContent = (q.pPhase === 0 && q.pRo === 0)
+      ? 'ideal cos²(' + (q.N === 1 ? 'φ/2' : 'φ') + ')'
+      : 'noisy model (V = ' + vis.toFixed(2) + ')';
+    $('pSample').textContent = (100 * f0).toFixed(2) + '%';
+    $('count').textContent = `${n0.toLocaleString()} of ${q.S.toLocaleString()} shots in ${zeroKey}`;
+    $('phiEst').textContent = phiEst.toFixed(4) + ' rad';
+    $('absErr').textContent = `error: ${absErr.toFixed(4)} rad (${(absErr * 180 / Math.PI).toFixed(2)}°)`;
+    $('precision').textContent = hl.toFixed(4) + ' rad';
+    $('gain').textContent = q.N === 2
+      ? `SQL = ${sql.toFixed(4)} rad (2× over 1Q)`
+      : `SQL = HL for single qubit`;
+
+    const strip = $('countsStrip');
+    strip.innerHTML = '<strong style="font-size:12px;color:#607188;margin-right:4px">Shot counts:</strong>';
+    const bitOrder = q.N === 1 ? ['0', '1'] : ['00', '01', '10', '11'];
+    for (const bits of bitOrder) {
+      const cnt = state.counts[bits] || 0;
+      const isErr = (q.N === 2 && (bits === '10' || bits === '11'));
+      const pct = (100 * cnt / q.S).toFixed(2);
+      const span = document.createElement('span');
+      span.className = 'pill' + (isErr ? ' err' : '');
+      span.innerHTML = `<code>${bits}</code> <b>${cnt}</b> (${pct}%)`;
+      strip.appendChild(span);
+    }
+
+    const spurious = q.N === 2 ? ((state.counts['10'] || 0) + (state.counts['11'] || 0)) : 0;
+    let interp = `At φ = ${q.phi.toFixed(4)} rad (${(q.phi * 180 / Math.PI).toFixed(1)}°), the ${q.N === 1 ? 'single-qubit Ramsey' : 'two-qubit entangled'} circuit predicts ${(100 * pModel).toFixed(2)}% in outcome ${zeroKey}. `;
+    interp += `This ${q.S.toLocaleString()}-shot sample recorded ${n0.toLocaleString()} counts (${(100 * f0).toFixed(2)}%), yielding φ_est = ${phiEst.toFixed(4)} rad with an error of ${absErr.toFixed(4)} rad.`;
+    if (q.N === 2 && spurious > 0) {
+      interp += ` Readout noise also produced ${spurious} spurious error counts in states 10 and 11.`;
+    }
+    $('interpretation').textContent = interp;
+
+    $('chartNote').textContent = q.N === 2
+      ? 'Two-qubit entanglement doubles the oscillation frequency across [0, π], giving a steeper slope at φ = π/4 than the dashed 1-qubit Ramsey reference.'
+      : 'Single-qubit Ramsey interferometry completes half an oscillation across [0, π] with P₀(φ) = cos²(φ/2).';
+
+    drawPlot(q, f0);
+  }
+
+  function drawPlot(q, f0) {
+    const c = el.canvas;
+    const r = c.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    c.width = Math.max(1, r.width * dpr);
+    c.height = Math.max(1, r.height * dpr);
+    const ctx = c.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const W = r.width, H = r.height, L = 48, R = 16, T = 16, B = 34;
+    const pw = W - L - R, ph = H - T - B;
+    ctx.clearRect(0, 0, W, H);
+    ctx.font = '11px system-ui';
+    ctx.strokeStyle = '#e1e8f0';
+    ctx.fillStyle = '#65758b';
+    ctx.lineWidth = 1;
+
+    for (let i = 0; i <= 4; i++) {
+      const y = T + ph * i / 4;
+      ctx.beginPath();
+      ctx.moveTo(L, y);
+      ctx.lineTo(W - R, y);
+      ctx.stroke();
+      ctx.fillText((1 - i / 4).toFixed(2), 7, y + 4);
+    }
+
+    const xmin = 0, xmax = Math.PI;
+    const ticks = [[0, '0'], [Math.PI / 4, 'π/4'], [Math.PI / 2, 'π/2'], [3 * Math.PI / 4, '3π/4'], [Math.PI, 'π']];
+    for (const [v, label] of ticks) {
+      const x = L + (v - xmin) / (xmax - xmin) * pw;
+      ctx.fillText(label, x - 8, H - 9);
+    }
+
+    const X = x => L + (x - xmin) / (xmax - xmin) * pw;
+    const Y = y => T + (1 - y) * ph;
+
+    // Reference 1Q Ramsey curve (dashed)
+    if (q.N === 2) {
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      for (let i = 0; i <= 400; i++) {
+        const x = xmin + (xmax - xmin) * i / 400;
+        const y = Math.cos(x / 2) ** 2;
+        i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y));
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    // Main selected circuit curve
+    ctx.strokeStyle = '#2456a6';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    for (let i = 0; i <= 500; i++) {
+      const x = xmin + (xmax - xmin) * i / 500;
+      const y = pZeroCurve(x, q);
+      i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y));
+    }
+    ctx.stroke();
+
+    // Vertical marker at selected phi
+    const px = X(q.phi);
+    ctx.setLineDash([5, 5]);
+    ctx.strokeStyle = '#f09443';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(px, T);
+    ctx.lineTo(px, T + ph);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Theory dot & sampled dot
+    ctx.fillStyle = '#f09443';
+    ctx.beginPath();
+    ctx.arc(px, Y(pZeroCurve(q.phi, q)), 5.5, 0, 2 * Math.PI);
+    ctx.fill();
+
+    ctx.fillStyle = '#24a9b3';
+    ctx.beginPath();
+    ctx.arc(px, Y(f0), 4.5, 0, 2 * Math.PI);
+    ctx.fill();
+
+    ctx.fillStyle = '#65758b';
+    ctx.fillText('φ (rad)', W / 2 - 14, H - 3);
+  }
+
+  function updateLabels() {
+    const q = params();
+    const deg = (q.phi * 180 / Math.PI).toFixed(1);
+    $('phaseVal').textContent = `${q.phi.toFixed(4)} rad (${deg}°)`;
+    $('shotsVal').textContent = q.S.toLocaleString();
+    $('dephaseVal').textContent = (q.pPhase * 100).toFixed(1) + '%';
+    $('readoutVal').textContent = (q.pRo * 100).toFixed(1) + '%';
+    $('run').textContent = `Run another ${q.S.toLocaleString()}-shot sample`;
+  }
+
+  function sample() {
+    const q = params();
+    const probs = outcomeProbs(q.phi, q);
+    state.counts = sampleMultinomial(probs, q.S);
+    draw();
+  }
+
+  ['circuit', 'phase', 'shots', 'dephase', 'readout'].forEach(id => {
+    $(id).addEventListener('input', () => { updateLabels(); sample(); });
+  });
+  $('run').addEventListener('click', sample);
+
+  $('presetIdeal').addEventListener('click', () => {
+    el.phase.value = 0.7854;
+    el.shots.value = 1024;
+    el.dephase.value = 0;
+    el.readout.value = 0;
+    updateLabels();
+    sample();
+  });
+
+  $('presetNoisy').addEventListener('click', () => {
+    el.phase.value = 0.7854;
+    el.shots.value = 1024;
+    el.dephase.value = 0.03;
+    el.readout.value = 0.015;
+    updateLabels();
+    sample();
+  });
+
+  window.addEventListener('resize', () => draw());
+  updateLabels();
+  sample();
 })();
-</script></body></html>
+</script>
+</body>
+</html>
